@@ -1,0 +1,166 @@
+(() => {
+  'use strict';
+
+  const root = document.getElementById('featured-strategies');
+  if (!root) return;
+  const panel = root.querySelector('[data-featured-content]');
+  const notice = root.querySelector('[data-featured-notice]');
+  const strategies = {
+    'CS70-2': {name: 'C/Spline 70% · two legs', rule: '2+ shots on both legs'},
+    'CSS60-3': {name: 'C/Spline 60% · three legs', rule: '2+ shots on every leg · stable shooting'}
+  };
+  const stateText = {
+    no_qualifier: 'No qualifying parlay for this slate.',
+    missing_prices: 'FanDuel prices were missing or ineligible at the decision cutoff.',
+    missing_stability: 'The verified shooting-stability input was unavailable.',
+    no_games: 'No eligible NHL games on this slate.',
+    forecast_missing: 'The original forecast was missing at the decision cutoff.',
+    delivery_missing: 'Awaiting a verified Model D selection delivery.',
+    delivery_failed: 'Model D could not verify the forecast or price delivery.',
+    awaiting_forecast: 'Awaiting the original pregame forecast.',
+    awaiting_cutoff: 'Awaiting the common slate T−60 decision.',
+    awaiting_official_record: 'Awaiting Model D’s official slate record.',
+    schedule_missing: 'The official slate schedule is unavailable.',
+    not_started: 'Prospective paper testing has not started.'
+  };
+  const cad = new Intl.NumberFormat('en-CA', {style: 'currency', currency: 'CAD'});
+  const dayFormat = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit'});
+  const timeFormat = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit'});
+  const percent = n => Number.isFinite(n) ? (100 * n).toFixed(1) + '%' : '—';
+  const units = n => Number.isFinite(n) ? n.toFixed(2) + ' u' : '—';
+  const odds = n => Number.isFinite(n) ? n.toFixed(2) : '—';
+  const money = (n, unit) => Number.isFinite(n) ? cad.format(n * unit) : '—';
+  const marketName = {indicative: 'Indicative leg-price product', verified: 'Verified combined FanDuel offer'};
+  const safe = s => String(s ?? '—').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+  const status = s => ['pending', 'won', 'lost', 'void'].includes(s) ? s : 'pending';
+  const today = () => {
+    const pieces = Object.fromEntries(dayFormat.formatToParts(new Date()).map(({type,value}) => [type,value]));
+    return [pieces.year, pieces.month, pieces.day].join('-');
+  };
+
+  function table(caption, headers, rows) {
+    return '<div class="fs-scroll" tabindex="0" aria-label="' + safe(caption) + '"><table><caption>' + safe(caption) +
+      '</caption><thead><tr>' + headers.map(h => '<th scope="col">' + safe(h) + '</th>').join('') +
+      '</tr></thead><tbody>' + rows.map(row => '<tr>' + row.map(v => '<td>' + safe(v) + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table></div>';
+  }
+
+  function payout(prices, stake, unit) {
+    return Object.entries(marketName).map(([mode, label]) => {
+      const item = prices[mode];
+      if (item.odds == null) return '<p class="small">' + label + ' unavailable.</p>';
+      return '<p class="small"><strong>' + label + ' · ' + odds(item.odds) + '</strong><br>Potential total payout ' +
+        money(item.payout, unit) + ' · Potential net profit ' + money(item.payout - stake, unit) + '</p>';
+    }).join('');
+  }
+
+  function ticket(row, unit) {
+    const rows = row.legs.map(leg => {
+      const start = Number.isFinite(Date.parse(leg.game_time)) ? timeFormat.format(new Date(leg.game_time)) + ' ET' : '—';
+      const grade = leg.shots == null ? status(leg.status) : leg.shots + ' SOG · ' + status(leg.status);
+      return [leg.player, leg.team + ' vs ' + leg.opponent + ' · ' + start, percent(leg.probability), odds(leg.odds), grade];
+    });
+    const settled = Object.entries(row.prices).filter(([, item]) => Number.isFinite(item.net))
+      .map(([mode, item]) => safe(marketName[mode]) + ' settled net ' + units(item.net) + ' (' + money(item.net, unit) + ')');
+    return '<div class="fs-ticket"><div class="fs-ticket-head"><strong>Paper ticket</strong><span class="fs-status fs-' +
+      status(row.status) + '">' + status(row.status) + '</span></div><p class="small">Stake ' + units(row.stake) + ' (' +
+      money(row.stake, unit) + ') · Estimated joint probability ' + percent(row.joint_probability) +
+      ' <span class="muted">(model probability product)</span></p>' +
+      table('FanDuel 2+ shots legs', ['Player', 'Matchup', 'Model probability', 'FanDuel odds', 'Result'], rows) +
+      payout(row.prices, row.stake, unit) +
+      (settled.length ? '<p class="small">' + settled.join('<br>') + '</p>' : '') +
+      (Number.isFinite(row.singles_net) ? '<p class="small">Matched singles net ' + units(row.singles_net) + ' (' +
+        money(row.singles_net, unit) + ')</p>' : '') + '</div>';
+  }
+
+  function chart(points) {
+    if (!points.length) return '<p class="muted">The chart starts with the first settled ticket for this price basis.</p>';
+    const values = [0, ...points.map(p => p.net)];
+    const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
+    const x = i => 12 + i / Math.max(1, values.length - 1) * 440;
+    const y = n => 112 - (n - lo) / (hi - lo || 1) * 92;
+    const path = values.map((v, i) => x(i).toFixed(2) + ',' + y(v).toFixed(2)).join(' ');
+    return '<figure class="fs-chart"><svg viewBox="0 0 464 125" role="img" aria-label="Cumulative net profit, final balance ' +
+      safe(units(values.at(-1))) + '"><line x1="12" x2="452" y1="' + y(0) + '" y2="' + y(0) +
+      '" stroke="#57738b" stroke-dasharray="4 5"/><polyline points="' + path +
+      '" fill="none" stroke="#7de3b7" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><figcaption>From zero to ' +
+      safe(units(values.at(-1))) + ' · ' + safe(points[0].date) + ' to ' + safe(points.at(-1).date) + '</figcaption></figure>';
+  }
+
+  function periods(label, items, unit) {
+    const rows = Object.entries(items).sort(([a], [b]) => b.localeCompare(a));
+    return rows.length ? table(label, ['Period', 'Slates', 'Units wagered', 'Net', 'ROI'], rows.map(([k, p]) =>
+      [k, p.slates, units(p.staked), units(p.net) + ' (' + money(p.net, unit) + ')', percent(p.roi)])) : '';
+  }
+
+  function metrics(summary, unit, combined) {
+    const overview = [
+      ['Total tickets', summary.tickets],
+      ['Win–loss', summary.wins + '–' + summary.losses],
+      ['Hit rate', percent(summary.hit_rate)],
+      ['Pending / void', summary.pending + ' / ' + summary.void],
+      ['Total paper stake', units(summary.total_stake)],
+      ['Current / longest losing streak', summary.losing_tickets + ' / ' + summary.longest_losing_tickets]
+    ];
+    const bases = Object.entries(marketName).map(([mode, label]) => {
+      const s = summary.performance[mode];
+      return '<details class="fs-detail"' + (mode === 'indicative' ? ' open' : '') + '><summary>' + label + '</summary>' +
+        '<dl class="fs-metrics">' + [
+          ['Settled exposure', units(s.staked)], ['Net', units(s.net) + ' (' + money(s.net, unit) + ')'],
+          ['ROI', percent(s.roi)], ['Max drawdown', units(s.drawdown)], ['Priced win–loss', s.wins + '–' + s.losses],
+          ['Losing slates · current / longest', s.losing_slates + ' / ' + s.longest_losing_slates]
+        ].map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + safe(v) + '</dd></div>').join('') + '</dl>' +
+        '<h4>Cumulative net profit</h4>' + chart(s.chart) +
+        periods('Weekly performance', s.weekly, unit) + periods('Monthly performance', s.monthly, unit) + '</details>';
+    });
+    return '<dl class="fs-metrics">' + overview.map(([k,v]) => '<div><dt>' + k + '</dt><dd>' + safe(v) + '</dd></div>').join('') +
+      '</dl>' + (combined ? '<p class="small">Combined results use up to two paper units per slate, one per qualifying strategy.</p>' : '') + bases.join('');
+  }
+
+  function display(feed) {
+    const date = today();
+    const daily = feed.days.find(day => day.date === date);
+    const old = (Date.now() - Date.parse(feed.as_of)) / 3600000 > 4;
+    notice.textContent = feed.initializing ? 'Awaiting the first Model D feed.' : old ? 'Model D feed is stale. Showing its last published performance.' :
+      'Model D ledger · updated ' + timeFormat.format(new Date(feed.as_of)) + ' ET';
+    const unit = feed.unit_cad;
+    const cards = Object.entries(strategies).map(([id, info]) => {
+      const lane = daily?.lanes[id];
+      const ledger = feed.days.slice().reverse().filter(day => day.lanes[id].tickets.length).map(day =>
+        '<details class="fs-detail"><summary>' + safe(day.date) + ' · ' +
+        safe(day.lanes[id].tickets.map(t => status(t.status)).join(', ')) + '</summary>' +
+        day.lanes[id].tickets.map(t => ticket(t, unit)).join('') + '</details>');
+      return '<article class="panel fs-card"><h3>' + info.name + '</h3><p class="small">' + info.rule +
+        '</p><h4>Today’s paper ticket</h4>' +
+        (lane?.tickets.length ? lane.tickets.map(t => ticket(t, unit)).join('') :
+          '<div class="empty">' + safe(lane ? stateText[lane.status] || 'Strategy status unavailable.' :
+            'No Model D record has been delivered for today’s slate yet.') + '</div>') +
+        '<h4>Prospective performance</h4>' + metrics(feed.summaries[id], unit, false) +
+        '<h4>Ticket ledger</h4>' + (ledger.length ? ledger.join('') : '<p class="muted">No paper tickets recorded yet.</p>') + '</article>';
+    });
+    panel.innerHTML = '<div class="fs-grid">' + cards.join('') + '</div><article class="panel fs-combined"><h3>Combined prospective performance</h3>' +
+      metrics(feed.summaries.combined, unit, true) + '</article>';
+  }
+
+  let previous;
+  let currentDate;
+  async function refresh() {
+    try {
+      const response = await fetch('./featured-strategies.json', {cache: 'no-cache'});
+      if (!response.ok) throw new Error('feed unavailable');
+      const feed = await response.json();
+      if (feed.schema !== 1 || feed.unit_cad !== 10 || !Array.isArray(feed.days) ||
+          !Number.isFinite(Date.parse(feed.as_of))) throw new Error('invalid featured feed');
+      if (feed.as_of !== previous || today() !== currentDate || notice.dataset.failed) display(feed);
+      delete notice.dataset.failed;
+      previous = feed.as_of;
+      currentDate = today();
+    } catch {
+      notice.textContent = previous ? 'Model D feed unavailable. Showing the last verified results.' :
+        'Model D featured feed unavailable. Today’s qualifying status is unknown.';
+      notice.dataset.failed = '1';
+    }
+  }
+  refresh();
+  setInterval(refresh, 300000);
+})();
