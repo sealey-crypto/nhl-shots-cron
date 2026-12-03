@@ -42,7 +42,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: sealey-crypto/nhl-shadow-rehearsal
-          ref: 46511daec11f317b72b8a1fa682111fb9ab84271
+          ref: d13955dc7ee12c311fa7a24f75ae5f7212268c27
           token: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN }}
           persist-credentials: false
           path: .featured-model-d
