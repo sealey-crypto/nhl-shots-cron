@@ -161,6 +161,55 @@
       notice.dataset.failed = '1';
     }
   }
+  const lunch = root.querySelector('[data-lunch-content]');
+  const lunchNotice = root.querySelector('[data-lunch-notice]');
+  let lunchVersion;
+  const clock = stamp => Number.isFinite(Date.parse(stamp)) ?
+    timeFormat.format(new Date(stamp)) + ' ET' : 'Unavailable';
+
+  async function refreshLunch() {
+    if (!lunch) return;
+    try {
+      const response = await fetch('./lunch-preview.json', {cache: 'no-cache'});
+      if (!response.ok) throw new Error('Lunch preview unavailable');
+      const feed = await response.json();
+      if (feed.schema !== 1 || feed.unit_cad !== 10 || !Array.isArray(feed.days))
+        throw new Error('Invalid lunch data');
+      const current = feed.days.find(row => row.date === today());
+      const version = feed.as_of + today();
+      if (version === lunchVersion && !lunchNotice.dataset.failed) return;
+      const copy = {
+        missing_prices: 'No verified FanDuel lunch prices were available.',
+        missing_forecast_and_prices: 'No original Model D forecast and verified FanDuel prices were available together before lunch.',
+        missing_stability: 'Verified shooting-stability data was unavailable.',
+        no_qualifier: 'No lunchtime parlay met the frozen criteria.'
+      };
+      lunchNotice.textContent = current ? 'Checked ' + clock(feed.as_of) :
+        'Awaiting today’s lunchtime preview check.';
+      lunch.innerHTML = Object.entries(strategies).map(([id, info]) => {
+        const lane = current?.lanes[id];
+        const history = feed.days.slice().reverse().filter(day => day.lanes[id].tickets.length);
+        return '<div class="fs-card"><h4>' + info.name + '</h4>' +
+          '<p class="small">Model D forecast: ' + safe(clock(current?.forecast_at)) +
+          ' · FanDuel capture: ' + safe(clock(current?.quote_at)) + '</p>' +
+          (lane?.tickets.length ? lane.tickets.map(row => ticket(row, feed.unit_cad)).join('') :
+            '<div class="empty">' + safe(copy[lane?.status] || 'Today’s preview has no published status yet.') + '</div>') +
+          (history.length ? '<details class="fs-detail"><summary>Lunchtime performance and history</summary>' +
+            metrics(feed.summaries[id], feed.unit_cad, false) +
+            history.map(day => '<details class="fs-detail"><summary>' + safe(day.date) + '</summary><p class="small">Forecast ' +
+              safe(clock(day.forecast_at)) + ' · FanDuel capture ' + safe(clock(day.quote_at)) + '</p>' +
+              day.lanes[id].tickets.map(row => ticket(row, feed.unit_cad)).join('') + '</details>').join('') + '</details>' : '') +
+          '</div>';
+      }).join('');
+      lunchVersion = version;
+      delete lunchNotice.dataset.failed;
+    } catch {
+      lunchNotice.textContent = 'The lunchtime preview feed is unavailable.';
+      lunchNotice.dataset.failed = '1';
+    }
+  }
   refresh();
+  refreshLunch();
   setInterval(refresh, 300000);
+  setInterval(refreshLunch, 300000);
 })();

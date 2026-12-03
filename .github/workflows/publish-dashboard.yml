@@ -6,6 +6,7 @@ on:
       - '.github/workflows/publish-dashboard.yml'
       - 'dashboard/publish.py'
   schedule:
+    - cron: '25 15,16 * * *' # 11:25 Eastern; the job clock rejects the other DST slot.
     - cron: '15 16,18,20,22,0,2 * * *'
     - cron: '40 16,18,20,22,0,2 * * *'
   workflow_dispatch:
@@ -18,12 +19,22 @@ jobs:
     env:
       FEATURED_SOURCE_CONFIGURED: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN != '' }}
     steps:
+      - name: Gate the dedicated lunch slot by Eastern time
+        id: lunch_clock
+        run: |
+          if [ "$(TZ=America/New_York date +%H)" = 11 ]; then
+            echo 'ready=yes' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: github.event.schedule != '25 15,16 * * *' || steps.lunch_clock.outputs.ready == 'yes'
       - uses: actions/setup-python@v5
+        if: github.event.schedule != '25 15,16 * * *' || steps.lunch_clock.outputs.ready == 'yes'
         with:
           python-version: '3.12'
-      - run: pip install 'gspread>=6,<7' 'google-auth>=2,<3' 'requests>=2,<3'
+      - if: github.event.schedule != '25 15,16 * * *'
+        run: pip install 'gspread>=6,<7' 'google-auth>=2,<3' 'requests>=2,<3'
       - name: Publish current-day qualified picks
+        if: github.event.schedule != '25 15,16 * * *'
         env:
           GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
           MODEL_B_SHEET_ID: ${{ secrets.MODEL_B_SHEET_ID }}
@@ -37,18 +48,18 @@ jobs:
           python dashboard/publish.py
       - name: Check out the pinned Model D dashboard projection
         id: featured_source
-        if: always() && !cancelled() && env.FEATURED_SOURCE_CONFIGURED == 'true'
+        if: always() && !cancelled() && env.FEATURED_SOURCE_CONFIGURED == 'true' && (github.event.schedule != '25 15,16 * * *' || steps.lunch_clock.outputs.ready == 'yes')
         continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: sealey-crypto/nhl-shadow-rehearsal
-          ref: d1183e8211e245ef63916caac948d32db55801d5
+          ref: 94655657b915347dd46d92d5b2f8be9805d1ef4b
           token: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN }}
           persist-credentials: false
           path: .featured-model-d
           sparse-checkout: research
       - name: Refresh the Featured Strategies snapshot from Model D
-        if: always() && !cancelled() && steps.featured_source.outcome == 'success'
+        if: always() && !cancelled() && steps.featured_source.outcome == 'success' && github.event.schedule != '25 15,16 * * *'
         continue-on-error: true
         env:
           MODEL_D_TOKEN: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN }}
@@ -67,3 +78,22 @@ jobs:
             '{message:"Refresh Featured Strategies from the Model D paper ledger",branch:"main",sha:$sha,content:($raw|@base64)}' |
             gh api --method PUT "$route" --input - --jq '.commit.sha'
 
+      - name: Publish or settle the independent lunchtime ledger
+        if: always() && !cancelled() && steps.featured_source.outcome == 'success'
+        continue-on-error: true
+        env:
+          MODEL_D_TOKEN: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PUBLISH_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          route="repos/$GITHUB_REPOSITORY/contents/dashboard/lunch-preview.json"
+          gh api "$route?ref=main" > "$temp/current.json"
+          jq -r '.content' "$temp/current.json" | base64 -d > "$temp/prior.json"
+          (cd .featured-model-d && python -m research.shared.lunch_snapshot "$temp/prior.json" "$temp/next.json")
+          jq -n --arg sha "$(jq -r .sha "$temp/current.json")" \
+            --rawfile raw "$temp/next.json" \
+            '{message:"Publish independent Featured lunchtime preview",branch:"main",sha:$sha,content:($raw|@base64)}' |
+            gh api --method PUT "$route" --input - --jq '.commit.sha'
