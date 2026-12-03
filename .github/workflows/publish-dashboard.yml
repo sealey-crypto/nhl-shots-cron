@@ -15,6 +15,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    env:
+      FEATURED_SOURCE_CONFIGURED: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,13 +37,13 @@ jobs:
           python dashboard/publish.py
       - name: Check out the pinned Model D dashboard projection
         id: featured_source
-        if: always() && !cancelled()
+        if: always() && !cancelled() && env.FEATURED_SOURCE_CONFIGURED == 'true'
         continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: sealey-crypto/nhl-shadow-rehearsal
           ref: 46511daec11f317b72b8a1fa682111fb9ab84271
-          token: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN || secrets.GH_PUBLISH_TOKEN }}
+          token: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN }}
           persist-credentials: false
           path: .featured-model-d
           sparse-checkout: research
@@ -49,7 +51,7 @@ jobs:
         if: always() && !cancelled() && steps.featured_source.outcome == 'success'
         continue-on-error: true
         env:
-          MODEL_D_TOKEN: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN || secrets.GH_PUBLISH_TOKEN }}
+          MODEL_D_TOKEN: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_PUBLISH_TOKEN }}
         run: |
           set -euo pipefail
