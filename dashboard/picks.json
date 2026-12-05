@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "snapshot_date": "2026-12-05",
-  "generated_at_utc": "2026-12-05T08:25:36.470185+00:00",
+  "generated_at_utc": "2026-12-05T22:42:25.216393+00:00",
   "legs": [],
   "model_b_count": 0,
   "model_c_count": 0,
@@ -11,77 +11,66 @@
       "team": "WPG",
       "opp": "VGK",
       "game_id": "2026020472",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 3.75,
-      "p2": 0.8638,
-      "p3": 0.6952,
-      "p4": 0.5015
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 3.755,
+      "p2": 0.8637,
+      "p3": 0.6954,
+      "p4": 0.5022
     },
     {
       "player": "Jack Hughes",
       "team": "NJD",
       "opp": "PIT",
       "game_id": "2026020467",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 3.443,
+      "forecast_utc": "2026-12-05T19:00:00+00:00",
+      "expected_sog": 3.448,
       "p2": 0.8332,
-      "p3": 0.6444,
-      "p4": 0.4423
+      "p3": 0.6447,
+      "p4": 0.4431
     },
     {
       "player": "Jason Robertson",
       "team": "DAL",
       "opp": "VAN",
       "game_id": "2026020475",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 3.327,
-      "p2": 0.8201,
-      "p3": 0.6236,
-      "p4": 0.4193
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 3.354,
+      "p2": 0.8227,
+      "p3": 0.628,
+      "p4": 0.4246
     },
     {
       "player": "Sebastian Aho",
       "team": "CAR",
       "opp": "TOR",
       "game_id": "2026020471",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 3.324,
-      "p2": 0.8196,
-      "p3": 0.6229,
-      "p4": 0.4185
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 3.333,
+      "p2": 0.8201,
+      "p3": 0.6241,
+      "p4": 0.4202
     },
     {
       "player": "Matt Boldy",
       "team": "MIN",
       "opp": "PHI",
       "game_id": "2026020473",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 3.305,
-      "p2": 0.8174,
-      "p3": 0.6194,
-      "p4": 0.4147
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 3.316,
+      "p2": 0.8182,
+      "p3": 0.621,
+      "p4": 0.4169
     },
     {
       "player": "Jack Eichel",
       "team": "VGK",
       "opp": "WPG",
       "game_id": "2026020472",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 3.23,
-      "p2": 0.8082,
-      "p3": 0.6054,
-      "p4": 0.3996
-    },
-    {
-      "player": "Timo Meier",
-      "team": "NJD",
-      "opp": "PIT",
-      "game_id": "2026020467",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 3.23,
-      "p2": 0.8082,
-      "p3": 0.6054,
-      "p4": 0.3996
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 3.197,
+      "p2": 0.8034,
+      "p3": 0.5985,
+      "p4": 0.3928
     },
     {
       "player": "Zach Werenski",
@@ -95,6 +84,17 @@
       "p4": 0.3813
     },
     {
+      "player": "Timo Meier",
+      "team": "NJD",
+      "opp": "PIT",
+      "game_id": "2026020467",
+      "forecast_utc": "2026-12-05T19:00:00+00:00",
+      "expected_sog": 3.138,
+      "p2": 0.7957,
+      "p3": 0.5869,
+      "p4": 0.3806
+    },
+    {
       "player": "Cole Caufield",
       "team": "MTL",
       "opp": "FLA",
@@ -104,17 +104,6 @@
       "p2": 0.7902,
       "p3": 0.5784,
       "p4": 0.3714
-    },
-    {
-      "player": "Seth Jarvis",
-      "team": "CAR",
-      "opp": "TOR",
-      "game_id": "2026020471",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 3.007,
-      "p2": 0.7781,
-      "p3": 0.561,
-      "p4": 0.3538
     },
     {
       "player": "Brady Tkachuk",
@@ -128,48 +117,48 @@
       "p4": 0.346
     },
     {
+      "player": "Seth Jarvis",
+      "team": "CAR",
+      "opp": "TOR",
+      "game_id": "2026020471",
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.96,
+      "p2": 0.7708,
+      "p3": 0.5509,
+      "p4": 0.3441
+    },
+    {
       "player": "Brandon Hagel",
       "team": "TBL",
       "opp": "OTT",
       "game_id": "2026020469",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.932,
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.935,
       "p2": 0.767,
-      "p3": 0.5452,
-      "p4": 0.3381
+      "p3": 0.5456,
+      "p4": 0.3389
     },
     {
       "player": "Alex Laferriere",
       "team": "LAK",
       "opp": "UTA",
       "game_id": "2026020474",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.894,
-      "p2": 0.7613,
-      "p3": 0.5372,
-      "p4": 0.3304
-    },
-    {
-      "player": "Auston Matthews",
-      "team": "TOR",
-      "opp": "CAR",
-      "game_id": "2026020471",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.884,
-      "p2": 0.7596,
-      "p3": 0.5349,
-      "p4": 0.3281
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.896,
+      "p2": 0.7611,
+      "p3": 0.5373,
+      "p4": 0.3308
     },
     {
       "player": "Jackson Blake",
       "team": "CAR",
       "opp": "TOR",
       "game_id": "2026020471",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.881,
-      "p2": 0.7591,
-      "p3": 0.5343,
-      "p4": 0.3275
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.887,
+      "p2": 0.7597,
+      "p3": 0.5354,
+      "p4": 0.3289
     },
     {
       "player": "Alex DeBrincat",
@@ -183,6 +172,17 @@
       "p4": 0.3251
     },
     {
+      "player": "Joel Eriksson Ek",
+      "team": "MIN",
+      "opp": "PHI",
+      "game_id": "2026020473",
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.831,
+      "p2": 0.7508,
+      "p3": 0.5233,
+      "p4": 0.3173
+    },
+    {
       "player": "Dylan Larkin",
       "team": "MTL",
       "opp": "FLA",
@@ -194,58 +194,58 @@
       "p4": 0.3165
     },
     {
-      "player": "Joel Eriksson Ek",
-      "team": "MIN",
-      "opp": "PHI",
-      "game_id": "2026020473",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.825,
-      "p2": 0.7503,
-      "p3": 0.5222,
-      "p4": 0.316
-    },
-    {
-      "player": "Adrian Kempe",
-      "team": "LAK",
-      "opp": "UTA",
-      "game_id": "2026020474",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.762,
-      "p2": 0.7399,
-      "p3": 0.5082,
-      "p4": 0.3028
-    },
-    {
-      "player": "Tomas Hertl",
-      "team": "VGK",
-      "opp": "WPG",
-      "game_id": "2026020472",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.754,
-      "p2": 0.7387,
-      "p3": 0.5066,
-      "p4": 0.3013
+      "player": "Auston Matthews",
+      "team": "TOR",
+      "opp": "CAR",
+      "game_id": "2026020471",
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.818,
+      "p2": 0.7486,
+      "p3": 0.5203,
+      "p4": 0.3145
     },
     {
       "player": "Mitch Marner",
       "team": "VGK",
       "opp": "WPG",
       "game_id": "2026020472",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.723,
-      "p2": 0.7333,
-      "p3": 0.4995,
-      "p4": 0.2947
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.732,
+      "p2": 0.7344,
+      "p3": 0.5013,
+      "p4": 0.2967
+    },
+    {
+      "player": "Adrian Kempe",
+      "team": "LAK",
+      "opp": "UTA",
+      "game_id": "2026020474",
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.719,
+      "p2": 0.7322,
+      "p3": 0.4984,
+      "p4": 0.2941
     },
     {
       "player": "Andrei Svechnikov",
       "team": "CAR",
       "opp": "TOR",
       "game_id": "2026020471",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.716,
+      "p2": 0.7315,
+      "p3": 0.4976,
+      "p4": 0.2933
+    },
+    {
+      "player": "Kirill Kaprizov",
+      "team": "MIN",
+      "opp": "PHI",
+      "game_id": "2026020473",
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
       "expected_sog": 2.714,
-      "p2": 0.7318,
-      "p3": 0.4975,
+      "p2": 0.7313,
+      "p3": 0.4972,
       "p4": 0.2929
     },
     {
@@ -264,33 +264,33 @@
       "team": "DAL",
       "opp": "VAN",
       "game_id": "2026020475",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.705,
-      "p2": 0.7302,
-      "p3": 0.4954,
-      "p4": 0.291
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.68,
+      "p2": 0.7253,
+      "p3": 0.4895,
+      "p4": 0.2859
     },
     {
-      "player": "Kirill Kaprizov",
-      "team": "MIN",
-      "opp": "PHI",
-      "game_id": "2026020473",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.703,
-      "p2": 0.7299,
-      "p3": 0.4951,
-      "p4": 0.2907
+      "player": "Ryan Leonard",
+      "team": "WSH",
+      "opp": "CGY",
+      "game_id": "2026020468",
+      "forecast_utc": "2026-12-05T19:00:00+00:00",
+      "expected_sog": 2.672,
+      "p2": 0.724,
+      "p3": 0.4877,
+      "p4": 0.2843
     },
     {
       "player": "Rickard Rakell",
       "team": "PIT",
       "opp": "NJD",
       "game_id": "2026020467",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.664,
-      "p2": 0.723,
-      "p3": 0.4862,
-      "p4": 0.2826
+      "forecast_utc": "2026-12-05T19:00:00+00:00",
+      "expected_sog": 2.666,
+      "p2": 0.7229,
+      "p3": 0.4864,
+      "p4": 0.2831
     },
     {
       "player": "Sam Reinhart",
@@ -304,6 +304,17 @@
       "p4": 0.2788
     },
     {
+      "player": "Tomas Hertl",
+      "team": "VGK",
+      "opp": "WPG",
+      "game_id": "2026020472",
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.637,
+      "p2": 0.7176,
+      "p3": 0.4796,
+      "p4": 0.277
+    },
+    {
       "player": "Filip Forsberg",
       "team": "NSH",
       "opp": "CBJ",
@@ -315,26 +326,15 @@
       "p4": 0.2749
     },
     {
-      "player": "Jake DeBrusk",
-      "team": "VAN",
-      "opp": "DAL",
-      "game_id": "2026020475",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.616,
-      "p2": 0.7144,
-      "p3": 0.4751,
-      "p4": 0.2727
-    },
-    {
       "player": "Nikita Kucherov",
       "team": "TBL",
       "opp": "OTT",
       "game_id": "2026020469",
-      "forecast_utc": "2026-12-04T22:10:00+00:00",
-      "expected_sog": 2.592,
-      "p2": 0.7099,
-      "p3": 0.4694,
-      "p4": 0.2677
+      "forecast_utc": "2026-12-05T22:10:00+00:00",
+      "expected_sog": 2.599,
+      "p2": 0.7107,
+      "p3": 0.4708,
+      "p4": 0.2691
     }
   ],
   "forecast_count": 30,
