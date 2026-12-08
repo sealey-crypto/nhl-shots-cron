@@ -241,7 +241,7 @@ def model_c_watchlist(book, today, now=None):
         old = latest.get(key)
         if old is None or item["forecast_utc"] > old["forecast_utc"]:
             latest[key] = item
-    return sorted(latest.values(), key=lambda x: (-x["expected_sog"], x["player"]))[:30]
+    return sorted(latest.values(), key=lambda x: (-x["expected_sog"], x["player"]))
 
 def verify_roster_and_add_photos(legs):
     """Verify current NHL team membership and attach official NHL headshot IDs.
