@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "snapshot_date": "2026-12-07",
-  "generated_at_utc": "2026-12-07T17:35:33.282866+00:00",
+  "generated_at_utc": "2026-12-08T03:28:47.057002+00:00",
   "legs": [],
   "model_b_count": 0,
   "model_c_count": 0,
@@ -11,22 +11,22 @@
       "team": "NJD",
       "opp": "NYR",
       "game_id": "2026020484",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 3.713,
-      "p2": 0.8612,
-      "p3": 0.6902,
-      "p4": 0.4949
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 3.788,
+      "p2": 0.8666,
+      "p3": 0.7004,
+      "p4": 0.5082
     },
     {
       "player": "Timo Meier",
       "team": "NJD",
       "opp": "NYR",
       "game_id": "2026020484",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 3.298,
-      "p2": 0.8173,
-      "p3": 0.6188,
-      "p4": 0.4135
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 3.323,
+      "p2": 0.819,
+      "p3": 0.6223,
+      "p4": 0.4183
     },
     {
       "player": "Matthew Schaefer",
@@ -44,44 +44,44 @@
       "team": "TBL",
       "opp": "CBJ",
       "game_id": "2026020483",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 3.187,
-      "p2": 0.8035,
-      "p3": 0.5976,
-      "p4": 0.3909
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 3.195,
+      "p2": 0.8032,
+      "p3": 0.5981,
+      "p4": 0.3923
     },
     {
       "player": "Zach Werenski",
       "team": "CBJ",
       "opp": "TBL",
       "game_id": "2026020483",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.906,
-      "p2": 0.7638,
-      "p3": 0.5402,
-      "p4": 0.3328
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.933,
+      "p2": 0.7667,
+      "p3": 0.5452,
+      "p4": 0.3385
     },
     {
       "player": "Nikita Kucherov",
       "team": "TBL",
       "opp": "CBJ",
       "game_id": "2026020483",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.838,
-      "p2": 0.7532,
-      "p3": 0.5256,
-      "p4": 0.3187
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.847,
+      "p2": 0.7533,
+      "p3": 0.5266,
+      "p4": 0.3205
     },
     {
       "player": "Jake Guentzel",
       "team": "TBL",
       "opp": "CBJ",
       "game_id": "2026020483",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.831,
-      "p2": 0.752,
-      "p3": 0.5239,
-      "p4": 0.3171
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.839,
+      "p2": 0.7521,
+      "p3": 0.525,
+      "p4": 0.319
     },
     {
       "player": "Cale Makar",
@@ -121,11 +121,11 @@
       "team": "WSH",
       "opp": "VAN",
       "game_id": "2026020485",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.553,
-      "p2": 0.7032,
-      "p3": 0.4605,
-      "p4": 0.2594
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.572,
+      "p2": 0.7058,
+      "p3": 0.4646,
+      "p4": 0.2637
     },
     {
       "player": "Nazem Kadri",
@@ -143,99 +143,99 @@
       "team": "VAN",
       "opp": "WSH",
       "game_id": "2026020485",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.488,
-      "p2": 0.6908,
-      "p3": 0.4452,
-      "p4": 0.2463
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.491,
+      "p2": 0.6902,
+      "p3": 0.4454,
+      "p4": 0.2471
     },
     {
       "player": "Alex Tuch",
       "team": "WSH",
       "opp": "VAN",
       "game_id": "2026020485",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.404,
-      "p2": 0.6738,
-      "p3": 0.4249,
-      "p4": 0.2293
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.423,
+      "p2": 0.6766,
+      "p3": 0.4291,
+      "p4": 0.2334
     },
     {
       "player": "Dougie Hamilton",
       "team": "NJD",
       "opp": "NYR",
       "game_id": "2026020484",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.374,
-      "p2": 0.6674,
-      "p3": 0.4174,
-      "p4": 0.2231
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.4,
+      "p2": 0.6718,
+      "p3": 0.4235,
+      "p4": 0.2288
     },
     {
       "player": "Pavel Dorofeyev",
       "team": "NYR",
       "opp": "NJD",
       "game_id": "2026020484",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.359,
-      "p2": 0.6643,
-      "p3": 0.4138,
-      "p4": 0.2202
-    },
-    {
-      "player": "Luke Evangelista",
-      "team": "NJD",
-      "opp": "NYR",
-      "game_id": "2026020484",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.3,
-      "p2": 0.6515,
-      "p3": 0.3991,
-      "p4": 0.2084
-    },
-    {
-      "player": "Brayden Point",
-      "team": "TBL",
-      "opp": "CBJ",
-      "game_id": "2026020483",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.293,
-      "p2": 0.6499,
-      "p3": 0.3973,
-      "p4": 0.207
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.364,
+      "p2": 0.6642,
+      "p3": 0.4146,
+      "p4": 0.2215
     },
     {
       "player": "Arseny Gritsyuk",
       "team": "NJD",
       "opp": "NYR",
       "game_id": "2026020484",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.276,
-      "p2": 0.6462,
-      "p3": 0.3931,
-      "p4": 0.2037
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.33,
+      "p2": 0.657,
+      "p3": 0.4062,
+      "p4": 0.2148
+    },
+    {
+      "player": "Luke Evangelista",
+      "team": "NJD",
+      "opp": "NYR",
+      "game_id": "2026020484",
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.318,
+      "p2": 0.6544,
+      "p3": 0.4033,
+      "p4": 0.2124
     },
     {
       "player": "Cole Hutson",
       "team": "WSH",
       "opp": "VAN",
       "game_id": "2026020485",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.275,
-      "p2": 0.6459,
-      "p3": 0.3928,
-      "p4": 0.2035
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.283,
+      "p2": 0.6468,
+      "p3": 0.3946,
+      "p4": 0.2055
     },
     {
       "player": "John Carlson",
       "team": "TBL",
       "opp": "CBJ",
       "game_id": "2026020483",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.248,
-      "p2": 0.6399,
-      "p3": 0.3861,
-      "p4": 0.1982
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.262,
+      "p2": 0.6422,
+      "p3": 0.3895,
+      "p4": 0.2014
+    },
+    {
+      "player": "Brayden Point",
+      "team": "TBL",
+      "opp": "CBJ",
+      "game_id": "2026020483",
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.227,
+      "p2": 0.6343,
+      "p3": 0.3808,
+      "p4": 0.1947
     },
     {
       "player": "Artturi Lehkonen",
@@ -249,37 +249,48 @@
       "p4": 0.1905
     },
     {
-      "player": "Will Cuylle",
-      "team": "NYR",
-      "opp": "NJD",
-      "game_id": "2026020484",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.186,
-      "p2": 0.6258,
-      "p3": 0.3707,
-      "p4": 0.1864
-    },
-    {
       "player": "Luke Hughes",
       "team": "NJD",
       "opp": "NYR",
       "game_id": "2026020484",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.168,
-      "p2": 0.6216,
-      "p3": 0.3661,
-      "p4": 0.1829
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.194,
+      "p2": 0.6266,
+      "p3": 0.3723,
+      "p4": 0.1882
+    },
+    {
+      "player": "Will Cuylle",
+      "team": "NYR",
+      "opp": "NJD",
+      "game_id": "2026020484",
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.191,
+      "p2": 0.6259,
+      "p3": 0.3716,
+      "p4": 0.1876
     },
     {
       "player": "J.T. Miller",
       "team": "NYR",
       "opp": "NJD",
       "game_id": "2026020484",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.154,
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.159,
+      "p2": 0.6184,
+      "p3": 0.3634,
+      "p4": 0.1815
+    },
+    {
+      "player": "Adam Fantilli",
+      "team": "CBJ",
+      "opp": "TBL",
+      "game_id": "2026020483",
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.157,
       "p2": 0.6181,
-      "p3": 0.3624,
-      "p4": 0.1802
+      "p3": 0.3632,
+      "p4": 0.1813
     },
     {
       "player": "Mathew Barzal",
@@ -304,37 +315,26 @@
       "p4": 0.1794
     },
     {
-      "player": "Adam Fantilli",
-      "team": "CBJ",
-      "opp": "TBL",
-      "game_id": "2026020483",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.146,
-      "p2": 0.6163,
-      "p3": 0.3604,
-      "p4": 0.1787
-    },
-    {
       "player": "Nico Hischier",
       "team": "NJD",
       "opp": "NYR",
       "game_id": "2026020484",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.123,
-      "p2": 0.6107,
-      "p3": 0.3545,
-      "p4": 0.1743
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.14,
+      "p2": 0.6139,
+      "p3": 0.3587,
+      "p4": 0.1779
     },
     {
-      "player": "Brock Boeser",
-      "team": "VAN",
-      "opp": "WSH",
-      "game_id": "2026020485",
-      "forecast_utc": "2026-12-06T22:10:00+00:00",
-      "expected_sog": 2.089,
-      "p2": 0.6025,
-      "p3": 0.3459,
-      "p4": 0.168
+      "player": "Kent Johnson",
+      "team": "CBJ",
+      "opp": "TBL",
+      "game_id": "2026020483",
+      "forecast_utc": "2026-12-07T22:10:00+00:00",
+      "expected_sog": 2.096,
+      "p2": 0.6033,
+      "p3": 0.3475,
+      "p4": 0.1697
     }
   ],
   "forecast_count": 30,
