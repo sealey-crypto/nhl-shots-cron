@@ -13,14 +13,25 @@
       <tr><td>C/Spline 60% stable-shooting three-leg</td><td>22 / 36</td><td>61.1%</td><td>+40.4%</td></tr></tbody></table>
     </div>
   </div>
-</section><section class="section"><div class="panel"><div class="label">FORECAST ONLY · NO BOOKMAKER EV CLAIM</div><h2>Today’s Model C forecast watchlist</h2><p>Projected shots and model probabilities only. Not verified sportsbook opportunities. Forecasts may have been produced earlier today or yesterday.</p><div id="forecast-watchlist" class="grid"><div class="empty">Loading same-day forecasts…</div></div></div></section><section class="section links"><h2>Sources & transparency</h2><p class="small">This site intentionally does not invent bets, implied parlay payouts, win rates, or combined probabilities. The public view contains no private API keys or credentials.</p><span class="muted">Private source workbooks are not shared publicly.</span></section></main><script>
+</section><section class="section"><div class="panel"><div class="label">FORECAST ONLY · NO BOOKMAKER EV CLAIM</div><h2>Today’s Model C player forecasts</h2><p>Projected shots and model probabilities only. Not verified sportsbook opportunities. Forecasts may have been produced earlier today or yesterday.</p><div id="forecast-watchlist"><div class="empty">Loading same-day forecasts…</div></div></div></section><section class="section links"><h2>Sources & transparency</h2><p class="small">This site intentionally does not invent bets, implied parlay payouts, win rates, or combined probabilities. The public view contains no private API keys or credentials.</p><span class="muted">Private source workbooks are not shared publicly.</span></section></main><script>
 function renderForecasts(feed,today){
 const node=document.getElementById('forecast-watchlist');
 const data=Array.isArray(feed.model_c_watchlist)?feed.model_c_watchlist:[];
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const items=data.filter(p=>p&&p.player&&p.team&&p.opp&&p.game_id&&Number.isFinite(p.expected_sog)&&p.expected_sog>=0&&p.expected_sog<=15&&[p.p2,p.p3,p.p4].every(x=>Number.isFinite(x)&&x>=0&&x<=1)&&p.p2>=p.p3&&p.p3>=p.p4).slice(0,30);
+const items=data.filter(p=>p&&p.player&&p.team&&p.opp&&p.game_id&&Number.isFinite(p.expected_sog)&&p.expected_sog>=0&&p.expected_sog<=15&&[p.p2,p.p3,p.p4].every(x=>Number.isFinite(x)&&x>=0&&x<=1)&&p.p2>=p.p3&&p.p3>=p.p4);
 if(feed.snapshot_date!==today||!items.length){node.innerHTML='<div class="empty">No same-day Model C forecasts published yet.</div>';return;}
-node.innerHTML=items.map(p=>'<div class="panel"><strong>'+escapeHtml(p.player)+'</strong><div class="muted">'+escapeHtml(p.team)+' vs '+escapeHtml(p.opp)+'</div><div class="statvalue">'+p.expected_sog.toFixed(2)+' <span class="small">projected SOG</span></div><div class="small">2+ shots: <b>'+(p.p2*100).toFixed(1)+'%</b> · 3+: <b>'+(p.p3*100).toFixed(1)+'%</b> · 4+: <b>'+(p.p4*100).toFixed(1)+'%</b></div></div>').join('');
+const headers=['Player','Matchup','Projected SOG','2+ SOG','3+ SOG','4+ SOG'];
+const percent=value=>(value*100).toFixed(1)+'%';
+const rows=items.map(p=>[
+  p.player, p.team+' vs '+p.opp, p.expected_sog.toFixed(2),
+  percent(p.p2), percent(p.p3), percent(p.p4)
+]);
+node.innerHTML='<div class="fs-scroll" tabindex="0" aria-label="Player forecasts"><table><caption>'+
+  items.length+' player forecasts</caption><thead><tr>'+
+  headers.map(label=>'<th scope="col">'+label+'</th>').join('')+
+  '</tr></thead><tbody>'+rows.map(([player,...values])=>'<tr><th scope="row">'+escapeHtml(player)+
+    '</th>'+values.map(value=>'<td>'+escapeHtml(value)+'</td>').join('')+'</tr>').join('')+
+  '</tbody></table></div>';
 }
 async function refreshForecasts() {
   const status = document.getElementById('updated');
