@@ -9,6 +9,9 @@ on:
     # Same twelve regular daily slots, spaced to cover early and evening starts.
     - cron: '5 0,2,14-23 * * *'
   workflow_dispatch:
+concurrency:
+  group: nhl-dashboard-publication
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -41,7 +44,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: sealey-crypto/nhl-shadow-rehearsal
-          ref: cc7223c0598d6c414e8a6071f530a44ec77f35f8
+          ref: a8fef5fde3e4542426ddec610a6593a271f1d348
           token: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN }}
           persist-credentials: false
           path: .featured-model-d
