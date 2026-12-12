@@ -15,7 +15,7 @@ class PublishConflictTests(unittest.TestCase):
                         and n.name == "publish_snapshot")
         self.requests = Mock()
         namespace = dict(requests=self.requests, base64=base64, json=json, dt=dt, API="test")
-        exec(compile(ast.Module(body=[function], type_ignores=[]), "publish.py", "exec"), namespace)
+        exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "retain_same_day_research"] + [function], type_ignores=[]), "publish.py", "exec"), namespace)
         self.publish = namespace["publish_snapshot"]
         self.payload = dict(snapshot_date="2026-11-17", generated_at_utc="2026-11-17T18:13:00Z")
 
