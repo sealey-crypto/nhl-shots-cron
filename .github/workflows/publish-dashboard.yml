@@ -6,9 +6,14 @@ on:
       - '.github/workflows/publish-dashboard.yml'
       - 'dashboard/publish.py'
   schedule:
-    # Same twelve regular daily slots, spaced to cover early and evening starts.
-    - cron: '5 0,2,14-23 * * *'
+    # Reserve four of the previous twelve slots for event-driven updates.
+    - cron: '5 0,2,14,16,17,19,21,23 * * *'
   workflow_dispatch:
+    inputs:
+      model_d_run:
+        description: Verified Model D run to publish (blank for ordinary manual refresh)
+        required: false
+        type: string
 concurrency:
   group: nhl-dashboard-publication
   cancel-in-progress: false
@@ -25,8 +30,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Confirm the triggering Model D run finished
+        id: trigger_verified
+        if: inputs.model_d_run != ''
+        env:
+          D_RUN: ${{ inputs.model_d_run }}
+          GH_TOKEN: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_ACTOR_ID" == 254952913 && "$D_RUN" =~ ^[0-9]{1,20}$ && -n "$GH_TOKEN" ]]
+          for attempt in {1..12}; do
+            summary=$(timeout 6s gh api "repos/sealey-crypto/nhl-shadow-rehearsal/actions/runs/$D_RUN")
+            jq -e '.head_branch == "main" and .head_repository.id == 1472343103 and .actor.id == 254952913 and .run_attempt == 1 and (.path == ".github/workflows/daily.yml" or .path == ".github/workflows/paper.yml")' <<< "$summary" >/dev/null
+            if [[ $(jq -r .status <<< "$summary") == completed ]]; then
+              gh api "repos/sealey-crypto/nhl-shadow-rehearsal/actions/runs/$D_RUN/artifacts" > "$RUNNER_TEMP/producer.json"
+              jq -e '[.artifacts[] | select(.name | test("^nhl-registered-paper-(selection|results)-[0-9-]+$"))] | length == 1' "$RUNNER_TEMP/producer.json" >/dev/null
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
       - run: pip install 'gspread>=6,<7' 'google-auth>=2,<3' 'requests>=2,<3'
       - name: Publish current-day qualified picks
+        if: inputs.model_d_run == ''
         env:
           GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
           MODEL_B_SHEET_ID: ${{ secrets.MODEL_B_SHEET_ID }}
@@ -40,11 +66,11 @@ jobs:
           python dashboard/publish.py
       - name: Check out the pinned Model D dashboard projection
         id: featured_source
-        if: always() && !cancelled() && env.FEATURED_SOURCE_CONFIGURED == 'true'
+        if: always() && !cancelled() && env.FEATURED_SOURCE_CONFIGURED == 'true' && (inputs.model_d_run == '' || steps.trigger_verified.outcome == 'success')
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: sealey-crypto/nhl-shadow-rehearsal
-          ref: a8fef5fde3e4542426ddec610a6593a271f1d348
+          ref: 42546d5e97e730e13aec5f70170738743540df53
           token: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN }}
           persist-credentials: false
           path: .featured-model-d
@@ -68,3 +94,7 @@ jobs:
             '{message:"Refresh Featured Strategies from the Model D paper ledger",branch:"main",sha:$sha,content:($raw|@base64)}' |
             gh api --method PUT "$route" --input - --jq '.commit.sha'
 
+
+          if [[ -s "$RUNNER_TEMP/producer.json" ]]; then
+            python dashboard/verify_live.py "$RUNNER_TEMP/producer.json" "$temp/next.json"
+          fi
