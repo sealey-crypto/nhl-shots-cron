@@ -6,7 +6,8 @@ on:
       - '.github/workflows/publish-dashboard.yml'
       - 'dashboard/publish.py'
   schedule:
-    # Reserve four of the previous twelve slots for event-driven updates.
+    # Independent featured-only checks after settlement and common ET cutoffs.
+    - cron: '3 11,18,20,22 * * *'
     - cron: '5 0,2,14,16,17,19,21,23 * * *'
   workflow_dispatch:
     inputs:
@@ -52,7 +53,7 @@ jobs:
           exit 1
       - run: pip install 'gspread>=6,<7' 'google-auth>=2,<3' 'requests>=2,<3'
       - name: Publish current-day qualified picks
-        if: inputs.model_d_run == ''
+        if: inputs.model_d_run == '' && github.event.schedule != '3 11,18,20,22 * * *' && (github.event_name != 'push' || !contains(github.event.head_commit.message, '[featured-only]'))
         env:
           GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
           MODEL_B_SHEET_ID: ${{ secrets.MODEL_B_SHEET_ID }}
@@ -89,6 +90,18 @@ jobs:
           gh api "$route?ref=main" > "$temp/current.json"
           jq -r '.content' "$temp/current.json" | base64 -d > "$temp/prior.json"
           (cd .featured-model-d && python -m research.shared.featured_snapshot "$temp/prior.json" "$temp/next.json")
+          # Never overwrite a witnessed ticket with a missing or different selection.
+          python - "$temp/prior.json" "$temp/next.json" <<'PY'
+          import json, sys
+          prior, current = (json.load(open(p)) for p in sys.argv[1:])
+          days = {d['date']: d for d in current['days']}
+          def picks(day):
+              return {k: [[{a:b for a,b in leg.items() if a not in ('status','shots')}
+                           for leg in t['legs']] for t in v['tickets']] for k,v in day['lanes'].items()}
+          for old in prior['days']:
+              if any(v['tickets'] for v in old['lanes'].values()) and picks(old) != picks(days[old['date']]):
+                  raise SystemExit('Frozen ticket changed or missing')
+          PY
           jq -n --arg sha "$(jq -r .sha "$temp/current.json")" \
             --rawfile raw "$temp/next.json" \
             '{message:"Refresh Featured Strategies from the Model D paper ledger",branch:"main",sha:$sha,content:($raw|@base64)}' |
@@ -97,4 +110,21 @@ jobs:
 
           if [[ -s "$RUNNER_TEMP/producer.json" ]]; then
             python dashboard/verify_live.py "$RUNNER_TEMP/producer.json" "$temp/next.json"
+          else
+            python - "$temp/next.json" <<'PY'
+          import json, sys, time, urllib.request
+          expected = json.load(open(sys.argv[1]))
+          site = 'https://nhl-parlay-command-centre.onrender.com/featured-strategies.json'
+          for attempt in range(24):
+              try:
+                  with urllib.request.urlopen(site + '?check=' + str(time.time_ns()), timeout=5) as response:
+                      if json.load(response) == expected:
+                          print('Live Featured Strategies matched', expected['as_of'])
+                          break
+              except (OSError, ValueError):
+                  pass
+              time.sleep(5)
+          else:
+              raise SystemExit('Deployment did not match the saved projection')
+          PY
           fi
