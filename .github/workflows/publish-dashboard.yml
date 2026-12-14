@@ -44,11 +44,25 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$GITHUB_ACTOR_ID" == 254952913 && "$D_RUN" =~ ^[0-9]{1,20}$ && -n "$GH_TOKEN" ]]
+          # Retry only idempotent GitHub reads. A slow API response must not
+          # abort the first attempt or trigger a second dispatch.
+          read_github() {
+            local body
+            for delay in 1 3 0; do
+              if body=$(timeout 20s gh api "$1"); then
+                printf '%s' "$body"
+                return 0
+              fi
+              if [[ "$delay" == 0 ]]; then return 1; fi
+              echo "Retrying GitHub producer lookup" >&2
+              sleep "$delay"
+            done
+          }
           for attempt in {1..12}; do
-            summary=$(timeout 6s gh api "repos/sealey-crypto/nhl-shadow-rehearsal/actions/runs/$D_RUN")
+            summary=$(read_github "repos/sealey-crypto/nhl-shadow-rehearsal/actions/runs/$D_RUN")
             jq -e '.head_branch == "main" and .head_repository.id == 1472343103 and .actor.id == 254952913 and .run_attempt == 1 and (.path == ".github/workflows/daily.yml" or .path == ".github/workflows/paper.yml")' <<< "$summary" >/dev/null
             if [[ $(jq -r .status <<< "$summary") == completed ]]; then
-              gh api "repos/sealey-crypto/nhl-shadow-rehearsal/actions/runs/$D_RUN/artifacts" > "$RUNNER_TEMP/producer.json"
+              read_github "repos/sealey-crypto/nhl-shadow-rehearsal/actions/runs/$D_RUN/artifacts" > "$RUNNER_TEMP/producer.json"
               jq -e '[.artifacts[] | select(.name | test("^nhl-registered-paper-(selection|results)-[0-9-]+$"))] | length == 1' "$RUNNER_TEMP/producer.json" >/dev/null
               exit 0
             fi
