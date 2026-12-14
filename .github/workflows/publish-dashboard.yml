@@ -11,6 +11,10 @@ on:
     - cron: '5 0,2,14,16,17,19,21,23 * * *'
   workflow_dispatch:
     inputs:
+      replay:
+        description: Recheck a historical producer without claiming on-time original delivery
+        type: boolean
+        default: false
       model_d_run:
         description: Verified Model D run to publish (blank for ordinary manual refresh)
         required: false
@@ -109,7 +113,7 @@ jobs:
 
 
           if [[ -s "$RUNNER_TEMP/producer.json" ]]; then
-            python dashboard/verify_live.py "$RUNNER_TEMP/producer.json" "$temp/next.json"
+            FEATURED_REPLAY="${{ inputs.replay }}" python dashboard/verify_live.py "$RUNNER_TEMP/producer.json" "$temp/next.json"
           else
             python - "$temp/next.json" <<'PY'
           import json, sys, time, urllib.request
