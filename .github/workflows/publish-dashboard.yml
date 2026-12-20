@@ -89,7 +89,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: sealey-crypto/nhl-shadow-rehearsal
-          ref: 42546d5e97e730e13aec5f70170738743540df53
+          ref: 7569f24e3e8eb7aeebbf3a707807fb332eb671b2
           token: ${{ secrets.MODEL_D_FEATURED_READ_TOKEN }}
           persist-credentials: false
           path: .featured-model-d
@@ -116,7 +116,12 @@ jobs:
           def picks(day):
               return {k: [[{a:b for a,b in leg.items() if a not in ('status','shots')}
                            for leg in t['legs']] for t in v['tickets']] for k,v in day['lanes'].items()}
+          def e_picks(day):
+              e = day.get('model_e', {})
+              return [{k:v for k,v in leg.items() if k not in ('status','shots')} for leg in e.get('legs', [])]
           for old in prior['days']:
+              if e_picks(old) and e_picks(old) != e_picks(days[old['date']]):
+                  raise SystemExit('Frozen Model E ticket changed or missing')
               if any(v['tickets'] for v in old['lanes'].values()) and picks(old) != picks(days[old['date']]):
                   raise SystemExit('Frozen ticket changed or missing')
           PY
@@ -146,3 +151,17 @@ jobs:
               raise SystemExit('Deployment did not match the saved projection')
           PY
           fi
+      - name: Check the deployed Model E and C/Spline panels
+        if: github.event_name == 'push' && steps.featured_source.outcome == 'success'
+        run: |
+          set -euo pipefail
+          page="$RUNNER_TEMP/rendered-dashboard.html"
+          for attempt in {1..5}; do
+            if timeout 25 google-chrome --headless --disable-gpu --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom "https://nhl-parlay-command-centre.onrender.com/?check=$GITHUB_RUN_ID-$attempt" > "$page" 2>/dev/null &&
+               grep -q 'id="model-e"' "$page" && grep -q 'C/Spline 70%' "$page" && grep -q 'Live ticket history' "$page"; then
+              echo "Verified both strategy panels on Render"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
