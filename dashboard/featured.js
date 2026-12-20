@@ -125,6 +125,53 @@
       '</dl>' + (combined ? '<p class="small">Combined results use up to two paper units per slate, one per qualifying strategy.</p>' : '') + bases.join('');
   }
 
+  function modelE(feed, daily, date) {
+    const start = '2026-12-21';
+    const history = feed.days.filter(d => d.date >= start && d.model_e?.version === 'E1').reverse();
+    const resultText = {won:'Won', lost:'Lost', pending:'Pending', short:'No ticket', void:'Void'};
+    const summary = key => {
+      const n = state => history.filter(d => d.model_e[key] === state).length;
+      const wins = n('won'), decided = wins + n('lost');
+      return (decided ? wins + '/' + decided + ' · ' + percent(wins / decided) : 'No settled tickets') +
+        ' · ' + n('pending') + ' pending · ' + n('void') + ' void';
+    };
+    const outcome = key => {
+      const value = daily?.model_e?.[key];
+      if (value === 'short') return 'No ticket · only ' + safe(daily.model_e.available) + ' eligible after caps';
+      return resultText[value] || 'No ticket yet';
+    };
+    const details = e => !e.legs.length ? '' : table(
+      e.legs.length === 8 ? 'The first two players form the pair. All eight form the second ticket.' : 'Two-leg ticket',
+      ['Player', 'SOG', 'Game · ET', 'Last 40', 'Last 10', 'Role · PP rank', 'FanDuel', 'Result'],
+      e.legs.map((l,i) => [(i+1) + '. ' + l.player, l.threshold + '+',
+        l.team + ' vs ' + l.opponent + ' · ' + timeFormat.format(new Date(l.game_time)),
+        percent(l.l40), percent(l.l10), l.position + ' · #' + l.pp,
+        (l.american > 0 ? '+' : '') + l.american, (l.shots == null ? '' : l.shots + ' SOG · ') + resultText[l.status]]));
+    const shared = daily?.lanes?.['CS70-2']?.status;
+    const message = date < start ? 'Live tracking starts December 21, 2026.' +
+      (date === '2026-12-20' ? ' No forecast was available at the December 20 cutoff.' : '') :
+      daily?.model_e ? '' : !daily ? 'Waiting for today’s slate record.' :
+      (['qualified','no_qualifier','missing_stability'].includes(shared) ? 'Model E selection unavailable.' :
+      stateText[shared] || 'Waiting for a verified selection.');
+    const card = (key, heading) => '<div class="fs-card"><div class="label">' + heading +
+      '</div><h4>' + outcome(key) + '</h4><p class="small">Live record · ' + summary(key) + '</p></div>';
+    return '<article class="panel fs-card selected" id="model-e" style="margin-bottom:16px">' +
+      '<div class="fs-heading"><h3>Model E · Shot consistency</h3><span class="tag">Paper tracking · ' + safe(date) + '</span></div>' +
+      (message ? '<p>' + safe(message) + '</p>' : '') +
+      '<div class="fs-grid">' + card('pair','Two legs') + card('eight','Eight legs') + '</div>' +
+      (daily?.model_e ? details(daily.model_e) : '') +
+      '<details class="fs-detail"><summary>Selection rules</summary><p class="small">Projected top five forwards or top two defencemen by ice time, plus top five on the team for power-play minutes. At least 70% for the selected 2+ or 3+ line over both the last 10 and 40 appearances. FanDuel −650 or better.</p>' +
+      '<p class="small">Ranked by last 40, then last 10, then lower threshold and player name. One line per player, two players at most per game. No payout weighting. A missing final shot count voids the affected paper ticket. Same-game availability and combined prices are unverified.</p></details>' +
+      '<details class="fs-detail"><summary>Live ticket history · ' + history.length + ' slates</summary>' +
+      (history.map(d => '<details class="fs-detail"><summary>' + safe(d.date) + ' · Pair ' + safe(resultText[d.model_e.pair]) +
+        ' · Eight ' + safe(resultText[d.model_e.eight]) + '</summary>' + details(d.model_e) + '</details>').join('') ||
+        '<p class="small">No live selections recorded yet.</p>') + '</details>' +
+      '<details class="fs-detail"><summary>Historical replay · Dec 13–19, 2026</summary>' +
+      '<p class="small">The rules were chosen after reviewing these games. Replay results are excluded from the live record.</p>' +
+      table('Seven slates · pairs 5/7 · eight-leg tickets 1/5', ['December', 'Pair', 'Eight legs'], [["13", "won", "lost"], ["14", "lost", "No ticket"], ["15", "won", "won"], ["16", "lost", "No ticket"], ["17", "won", "lost"], ["18", "won", "lost"], ["19", "won", "lost"]]) +
+      '</details></article>';
+  }
+
   function display(feed) {
     const date = today();
     const daily = feed.days.find(day => day.date === date);
@@ -146,7 +193,7 @@
         '<h4>Prospective performance</h4>' + metrics(feed.summaries[id], unit, false) +
         '<h4>Ticket ledger</h4>' + (ledger.length ? ledger.join('') : '<p class="muted">No paper tickets recorded yet.</p>') + '</article>';
     });
-    panel.innerHTML = '<div class="fs-grid">' + cards.join('') + '</div><article class="panel fs-combined"><h3>Combined prospective performance</h3>' +
+    panel.innerHTML = modelE(feed, daily, date) + '<div class="fs-grid">' + cards.join('') + '</div><article class="panel fs-combined"><h3>Combined C/Spline performance</h3>' +
       metrics(feed.summaries.combined, unit, true) + '</article>';
   }
 
